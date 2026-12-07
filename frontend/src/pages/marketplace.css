@@ -82,3 +82,9 @@
 @media (max-width: 350px) { .market-platform-mark { width: 12px; height: 12px; } .market-platforms { gap: 4px; } .market-quick-grid { gap: 4px; } .market-quick { min-height: 80px; } .market-tile-art { height: 45px; } }
 @media (min-width: 650px) { .marketplace-home { max-width: 760px; margin: auto; } .market-hero-slide { max-height: 340px; } .market-platform { font-size: 14px; } .market-quick span { font-size: 13px; } }
 @media (prefers-reduced-motion: reduce) { .market-quick,.market-platform { transition: none; } }
+
+.market-shelf-track.h-scroll .product-card { position: relative; min-width: 0; max-width: none; }
+.market-card-link { position: absolute; inset: 0; z-index: 1; border-radius: 13px; }
+.market-card-link:focus-visible { outline: 3px solid #ffd33f; outline-offset: -3px; }
+.market-platform:focus-visible, .market-quick:focus-visible, .market-hero-slide:focus-visible, .market-favourite:focus-visible { outline: 2px solid #ffd33f; outline-offset: -2px; }
+.market-favourite:disabled { opacity: .65; }
