@@ -49,7 +49,7 @@ export default function Header() {
         {/* Logo */}
         <a className="logo" href="/" onClick={e => { e.preventDefault(); navigate('/') }}>
           <img src="/my-logo.jpg" alt="GAME STORE" style={{ height: 64, width: 64, borderRadius: 6, objectFit: 'contain' }} />
-          <span className="logo__text">GAME STORE</span>
+          <span className="logo__text">GAME STORE{import.meta.env.VITE_PREVIEW_MODE === "true" && <small style={{display:"block",fontSize:10,color:"#ffd33f",WebkitTextFillColor:"#ffd33f",letterSpacing:".5px"}}>ТЕСТ · ЦЕНЫ УСЛОВНЫЕ</small>}</span>
         </a>
 
         {/* Region selector */}
