@@ -1,4 +1,5 @@
 import axios from "axios"
+import { previewAdapter } from "./preview-api"
 import { useStore } from "@/store"
 
 // VITE_API_URL is injected at build time by Dockerfile ARG.
@@ -9,7 +10,8 @@ const BASE_URL =
   import.meta.env.VITE_API_URL || "https://tg-shop-production-1b03.up.railway.app/api/v1"
 
 const api = axios.create({
-  baseURL: BASE_URL,
+  baseURL: import.meta.env.VITE_PREVIEW_MODE === "true" ? "/api/v1" : BASE_URL,
+  ...(import.meta.env.VITE_PREVIEW_MODE === "true" ? { adapter: previewAdapter } : {}),
 })
 
 // Attach Telegram user_id to every request
