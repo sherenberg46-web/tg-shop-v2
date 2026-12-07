@@ -1,5 +1,5 @@
 ﻿import { useState, useRef, useEffect } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { useStore } from '@/store'
 import type { Region } from '@/types'
 
@@ -8,6 +8,7 @@ const REGIONS: { value: Region; flag: string; label: string }[] = [
   { value: 'TR', flag: '🇹🇷', label: 'TR · Турция' },]
 export default function Header() {
   const navigate = useNavigate()
+  const { pathname } = useLocation()
   const { region, setRegion } = useStore()
   const [open,  setOpen]  = useState(false)
   const [input, setInput] = useState('')
@@ -43,7 +44,7 @@ export default function Header() {
   }
 
   return (
-    <header className="header">
+    <header className={pathname === "/" ? "header header--marketplace" : "header"}>
       <div className="header__top">
         {/* Logo */}
         <a className="logo" href="/" onClick={e => { e.preventDefault(); navigate('/') }}>
@@ -89,7 +90,7 @@ export default function Header() {
         <input
           className="search-input"
           type="text"
-          placeholder="Найти игру, подписку, кошелёк"
+          placeholder="Игры, подписки, пополнение…"
           value={input}
           onChange={e => handleChange(e.target.value)}
         />
