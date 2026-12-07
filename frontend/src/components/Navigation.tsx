@@ -8,13 +8,14 @@ export default function Navigation() {
 
   const items = [
     { path: '/',           label: 'Главная',  icon: <IconHome /> },
+    { path: '/all-games',  label: 'Поиск', icon: <IconSearch /> },
     { path: '/favourites', label: 'Избранное', icon: <IconHeart /> },
     { path: '/cart',       label: 'Корзина',  icon: <IconCart />, badge: cartItems.length },
     { path: '/profile',    label: 'Профиль',  icon: <IconUser /> },
   ]
 
   return (
-    <nav className="nav-bar">
+    <nav className="nav-bar market-nav">
       {items.map(({ path, label, icon, badge }) => (
         <button
           key={path}
@@ -69,3 +70,5 @@ function IconUser() {
     </svg>
   )
 }
+
+function IconSearch() { return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5" strokeLinecap="round"/></svg> }
