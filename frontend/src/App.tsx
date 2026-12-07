@@ -87,6 +87,10 @@ export default function App() {
     lockHeight()
     window.addEventListener('resize', lockHeight)
 
+    if (import.meta.env.VITE_PREVIEW_MODE === "true") {
+      setUserId(1)
+      return () => window.removeEventListener("resize", lockHeight)
+    }
     // Skip all Telegram init on admin routes (opened in browser, not Telegram)
     if (window.location.pathname.startsWith('/admin')) {
       setUserId(123456789)
@@ -127,7 +131,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/admin/*" element={<AdminApp />} />
+        <Route path="/admin/*" element={import.meta.env.VITE_PREVIEW_MODE === "true" ? <Navigate to="/" replace /> : <AdminApp />} />
         <Route path="/*" element={<Layout />} />
       </Routes>
     </BrowserRouter>
