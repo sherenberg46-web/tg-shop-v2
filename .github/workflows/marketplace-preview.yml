@@ -1,0 +1,43 @@
+name: Marketplace preview checks
+on:
+  push:
+    branches: ['test/gamestore-marketplace-ui']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run build
+        env:
+          VITE_API_URL: http://127.0.0.1:4173/api/v1
+      - run: npm install --no-save --package-lock=false @playwright/test
+      - run: npx playwright install --with-deps chromium webkit
+      - name: Test mobile storefront with isolated mock API
+        run: |
+          cat > playwright.config.ts <<'EOF'
+          import { defineConfig, devices } from '@playwright/test'
+          export default defineConfig({
+            testDir: './tests',
+            testMatch: 'marketplace-preview.spec.js',
+            webServer: { command: 'npm run preview -- --host 127.0.0.1 --port 4173', url: 'http://127.0.0.1:4173', reuseExistingServer: false },
+            use: { baseURL: 'http://127.0.0.1:4173' },
+            projects: [
+              { name: 'mobile-chromium', use: { ...devices['Pixel 7'] } },
+              { name: 'mobile-webkit', use: { ...devices['iPhone 13'] } },
+            ],
+          })
+          EOF
+          npx playwright test
