@@ -42,6 +42,7 @@ export default function Cart() {
   }
 
   const checkout = async () => {
+    if (import.meta.env.VITE_PREVIEW_MODE === "true") return
     if (!userId || !cartItems.length || !agreed) return
     if (hasAccount === null) {
       alert('Выберите тип аккаунта PlayStation')
@@ -141,6 +142,7 @@ export default function Cart() {
         })}
       </div>
 
+      {import.meta.env.VITE_PREVIEW_MODE === "true" ? <div style={{padding:16,borderRadius:12,background:"#25334c",color:"#ffd33f"}}>Тестовая корзина · Итого {formatBYN(totalByn)}. Оформление реальных заказов отключено.</div> : <>
       {/* Account section */}
       <p className="section-divider"><span>🎮</span> Аккаунт PlayStation</p>
 
@@ -275,6 +277,7 @@ export default function Cart() {
       >
         {loading ? 'Обработка…' : 'Оформить заказ'}
       </button>
+      </>}
     </main>
   )
 }
