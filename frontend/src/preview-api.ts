@@ -11,29 +11,34 @@ const game = (id: number, title: string, platform: string, price: number, pct: n
   is_preorder: preorder, genre: 'Action', requires_ps_plus: false, editions: [],
 })
 // All prices below are isolated demonstration values, not live offers.
-const serviceCover = (title: string, color: string) => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><rect width="640" height="360" rx="24" fill="'+color+'"/><path d="M510 10l120 120-120 120-120-120z" fill="#ffffff" opacity=".12"/><text x="40" y="75" font-size="25" font-family="sans-serif" fill="#fff">GAMESTORE • DEMO</text><text x="40" y="210" font-size="32" font-weight="bold" font-family="sans-serif" fill="#fff">'+title+'</text></svg>')
 const wallets = [
-  {code:'UA', unit:'грн', amounts:[400,600,1000,2000,3000,4000], rate:.09, color:'#174495'},
-  {code:'TR', unit:'лир', amounts:[250,500,750,1000,1500,2000], rate:.1, color:'#90394c'},
-  {code:'PL', unit:'PLN', amounts:[50,100,200,300], rate:1.1, color:'#674469'},
-  {code:'IN', unit:'INR', amounts:[1000,2000,3000,4000], rate:.05, color:'#a85c29'},
+  {code:'UA', unit:'грн', amounts:[400,600,1000,2000,3000,4000], rate:.09, suffix:'uah'},
+  {code:'TR', unit:'лир', amounts:[250,500,750,1000,1500,2000,2500,3000,4000,5000], rate:.1, suffix:'tr'},
+  {code:'PL', unit:'PLN', amounts:[50,100,200,300,350,500,650,900,1100], rate:1.1, suffix:'zl'},
+  {code:'IN', unit:'INR', amounts:[1000,2000,3000,4000,5000,6000,7000,8000,9000], rate:.05, suffix:'inr'},
 ]
 const services: Product[] = wallets.flatMap((w,wi)=>w.amounts.map((amount,i)=>{
   const title='PS Store '+w.code+' '+amount+' '+w.unit
   const price=Math.ceil(amount*w.rate)
-  return {...game(100+wi*20+i,title,'PS5',price,0,1091500),product_type:'topup',price_byn_tr:price,image_url:serviceCover(title,w.color)}
+  const image=amount===400&&w.code==='UA'?'topup-400uah.jpg':'topup'+amount+'-'+w.suffix+'.jpg'
+  return {...game(100+wi*20+i,title,'PS5',price,0,1091500),product_type:'topup',price_byn_tr:price,image_url:'/images/'+image}
 }))
+// Snapshot of the store website lib/subscriptions.ts; the preview never calls production.
 const tiers = [
-  {title:'PS Plus Essential',ua:[40,80,225],tr:[55,80,225],color:'#9c7420'},
-  {title:'PS Plus Extra',ua:[50,120,260],tr:[55,140,370],color:'#405eaf'},
-  {title:'PS Plus Deluxe',ua:[60,130,280],tr:[55,150,435],color:'#40365c'},
-  {title:'EA Play',ua:[40,0,120],tr:[35,0,150],color:'#a33b55'},
+  {title:'PS Plus Essential',image:'ps-essential',ua:[40,80,160],tr:[55,140,290],uaIds:[35269,35270,35275],trIds:[35211,35212,35213]},
+  {title:'PS Plus Extra',image:'ps-extra',ua:[50,120,260],tr:[80,185,450],uaIds:[35273,35276,35277],trIds:[35208,35209,35210]},
+  {title:'PS Plus Deluxe',image:'ps-deluxe',ua:[60,130,280],tr:[80,190,530],uaIds:[35274,35278,35279],trIds:[35205,35206,35207]},
+  {title:'EA Play',image:'ea-play',ua:[40,0,120],tr:[35,0,145],uaIds:[35280,0,35281],trIds:[35214,0,35215]},
+  {title:'Ubisoft+ Classics',image:'ubisoft-classics',ua:[30,0,0],tr:[35,0,0],uaIds:[96179,0,0],trIds:[96180,0,0]},
+  {title:'GTA+',image:'gta-plus',ua:[35,0,0],tr:[35,0,0],uaIds:[96177,0,0],trIds:[96178,0,0]},
 ]
-const subscriptions: Product[] = tiers.flatMap((tier,i)=>[1,3,12].flatMap((period,j)=>{
-  if(!tier.ua[j]) return []
-  const title=tier.title+' '+period+' мес.'
-  return [{...game(300+i*10+j,title,'PS5',tier.ua[j],0,1091500),product_type:'subscription',price_byn_tr:tier.tr[j],image_url:serviceCover(title,tier.color)}]
-}))
+const subscriptions: Product[] = tiers.flatMap(tier=>[1,3,12].flatMap((period,j)=>(['UA','TR'] as const).flatMap(region=>{
+  const price=(region==='UA'?tier.ua:tier.tr)[j]
+  const id=(region==='UA'?tier.uaIds:tier.trIds)[j]
+  if(!price||!id)return []
+  const title=tier.title+' '+period+' мес. '+region
+  return [{...game(id,title,'PS5',price,0,1091500),description:'Подписка '+tier.title+' на '+period+' мес. для аккаунта '+region+'. Тестовое оформление без реальных заказов.',product_type:'subscription',price_byn_tr:price,image_url:'/images/'+tier.image+'-wide.jpg'}]
+})))
 const products: Product[] = [
   game(1,'Cyberpunk 2077','PS5',60,60,1091500),
   game(2,'Red Dead Redemption 2','PS4',70,50,1174180),
