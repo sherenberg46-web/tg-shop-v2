@@ -1,203 +1,57 @@
-﻿import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import api from '@/api'
+import type { Product } from '@/types'
 import { useStore } from '@/store'
+import { formatBYN } from '@/utils/price'
 
-const SUBSCRIPTION_PRICES = {
-  UA: {
-    psplus: {
-      1: { essential: 40, extra: 50, deluxe: 60 },
-      3: { essential: 80, extra: 120, deluxe: 130 },
-      12: { essential: 225, extra: 260, deluxe: 280 },
-    },
-    eaplay: {
-      1: 40,
-      12: 120,
-    },
-  },
+const plans = [
+  { id: 'essential', title: 'Essential', detail: 'Онлайн-игра и ежемесячные игры' },
+  { id: 'extra', title: 'Extra', detail: 'Каталог игр и все преимущества Essential' },
+  { id: 'deluxe', title: 'Deluxe', detail: 'Классика и пробные версии игр' },
+  { id: 'eaplay', title: 'EA Play', detail: 'Коллекция EA и бонусы' },
+] as const
 
-  TR: {
-    psplus: {
-      1: { essential: 55, extra: 55, deluxe: 55 },
-      3: { essential: 80, extra: 140, deluxe: 150 },
-      12: { essential: 225, extra: 370, deluxe: 435 },
-    },
-    eaplay: {
-      1: 35,
-      12: 150,
-    },
-  },
-} as const
-
-const PS_PERIODS = [1, 3, 12] as const
-const EA_PERIODS = [1, 12] as const
-
-function tabStyle(active: boolean): React.CSSProperties {
-  return {
-    flex: 1,
-    padding: '10px 0',
-    borderRadius: 10,
-    border: 'none',
-    fontWeight: 700,
-    fontSize: 13,
-    cursor: 'pointer',
-    background: active
-      ? 'linear-gradient(135deg,#00d4aa,#00a8ff)'
-      : 'transparent',
-    color: active ? '#fff' : 'var(--text-secondary)',
-    transition: 'all .2s',
-  }
+function periodOf(title: string) {
+  const t = title.toLowerCase()
+  if (/год|year|annual/.test(t)) return 12
+  const m = t.match(/(?:^|\D)(12|3|1)\s*(?:мес|month|mo\b|m\b)/)
+  return m ? Number(m[1]) : null
 }
-
-function Card({
-  title,
-  price,
-  image,
-}: {
-  title: string
-  price: number
-  image: string
-}) {
-  return (
-    <div
-      style={{
-        display: 'flex',
-        alignItems: 'center',
-        gap: 14,
-        background: 'var(--bg-card)',
-        borderRadius: 16,
-        padding: 14,
-        marginBottom: 12,
-      }}
-    >
-      <img
-        src={image}
-        alt={title}
-        style={{
-          width: 90,
-          height: 90,
-          borderRadius: 12,
-          objectFit: 'cover',
-        }}
-      />
-
-      <div style={{ flex: 1, textAlign: 'right' }}>
-        <div style={{ fontSize: 24, fontWeight: 900 }}>
-          {price} BYN
-        </div>
-
-        <div
-          style={{
-            fontSize: 15,
-            color: 'var(--text-secondary)',
-            marginTop: 4,
-          }}
-        >
-          {title}
-        </div>
-
-        <div
-          style={{
-            height: 4,
-            width: 120,
-            marginLeft: 'auto',
-            marginTop: 8,
-            borderRadius: 999,
-            background: 'linear-gradient(135deg,#00d4aa,#00a8ff)',
-          }}
-        />
-      </div>
-    </div>
-  )
+function matchesPlan(title: string, plan: string) {
+  const t = title.toLowerCase()
+  return plan === 'eaplay' ? /ea\s*play/.test(t) : t.includes(plan) && /ps\s*plus|playstation\s*plus|ps\+/.test(t)
 }
 
 export default function SubscriptionsSection() {
-  const region = useStore((s) => s.region)
-
-  const [psPeriod, setPsPeriod] = useState<1 | 3 | 12>(12)
-  const [eaPeriod, setEaPeriod] = useState<1 | 12>(1)
-
-  const prices = SUBSCRIPTION_PRICES[region]
-
-  return (
-    <div style={{ marginBottom: 24 }}>
-      <section style={{ marginBottom: 32 }}>
-        <h2 style={{ fontSize: 24, fontWeight: 900, marginBottom: 16 }}>
-          Подписки PS Plus
-        </h2>
-
-        <div
-          style={{
-            display: 'flex',
-            gap: 6,
-            padding: 4,
-            background: 'var(--bg-card)',
-            borderRadius: 12,
-            marginBottom: 16,
-          }}
-        >
-          {PS_PERIODS.map((p) => (
-            <button
-              key={p}
-              style={tabStyle(psPeriod === p)}
-              onClick={() => setPsPeriod(p)}
-            >
-              {p} {p === 1 ? 'месяц' : p < 5 ? 'месяца' : 'месяцев'}
-            </button>
-          ))}
-        </div>
-
-        <Card
-          title="PS Plus Essential"
-          price={prices.psplus[psPeriod].essential}
-          image="/images/ps-essential.jpg"
-        />
-
-        <Card
-          title="PS Plus Extra"
-          price={prices.psplus[psPeriod].extra}
-          image="/images/ps-extra.jpg"
-        />
-
-        <Card
-          title="PS Plus Deluxe"
-          price={prices.psplus[psPeriod].deluxe}
-          image="/images/ps-deluxe.jpg"
-        />
-      </section>
-
-      <section>
-        <h2 style={{ fontSize: 24, fontWeight: 900, marginBottom: 16 }}>
-          Подписки EA Play
-        </h2>
-
-        <div
-          style={{
-            display: 'flex',
-            gap: 6,
-            padding: 4,
-            background: 'var(--bg-card)',
-            borderRadius: 12,
-            marginBottom: 16,
-          }}
-        >
-          {EA_PERIODS.map((p) => (
-            <button
-              key={p}
-              style={tabStyle(eaPeriod === p)}
-              onClick={() => setEaPeriod(p)}
-            >
-              {p} {p === 1 ? 'месяц' : 'месяцев'}
-            </button>
-          ))}
-        </div>
-
-        <Card
-          title="EA Play"
-          price={prices.eaplay[eaPeriod]}
-          image="/images/ea-play.jpg"
-        />
-      </section>
+  const region = useStore(s => s.region)
+  const [period, setPeriod] = useState(12)
+  const [items, setItems] = useState<Product[]>([])
+  const [state, setState] = useState<'loading'|'ready'|'error'>('loading')
+  const [retry, setRetry] = useState(0)
+  useEffect(() => {
+    const controller = new AbortController()
+    setState('loading')
+    api.get<Product[]>('/products', { params: { product_type: 'subscription', region, limit: 100 }, signal: controller.signal })
+      .then(r => { if (!controller.signal.aborted) { setItems(Array.isArray(r.data) ? r.data : []); setState('ready') } })
+      .catch(() => { if (!controller.signal.aborted) setState('error') })
+    return () => controller.abort()
+  }, [region, retry])
+  return <section className="market-service-section" aria-label="Подписки PS Plus">
+    <div className="market-section-head"><div><h2>Подписки PS Plus</h2><p>Больше возможностей для игры</p></div><span className="market-service-region">{region === 'UA' ? '🇺🇦 UA' : '🇹🇷 TR'}</span></div>
+    <div className="market-service-tabs" aria-label="Срок подписки">
+      {[1,3,12].map(p => <button key={p} aria-pressed={period===p} onClick={()=>setPeriod(p)}>{p} {p===1?'мес.':p===3?'мес.':'мес.'}</button>)}
     </div>
-  )
+    {state === 'loading' ? <p className="market-service-status" role="status">Загрузка подписок…</p> : state === 'error' ? <div className="market-service-status" role="status">Не удалось загрузить подписки. <button onClick={()=>setRetry(n=>n+1)}>Повторить</button></div> :
+      <div className="market-plan-grid">{plans.filter(plan=>plan.id!=='eaplay'||period!==3).map(plan=>{
+        const candidates=items.filter(p=>matchesPlan(p.title,plan.id)&&periodOf(p.title)===period)
+        const p=candidates.find(p=>region==='TR'?/\bTR\b|турци/i.test(p.title):/\bUA\b|украин/i.test(p.title))??candidates.find(p=>!(/\b(?:UA|TR)\b|турци|украин/i.test(p.title)))
+        const price=p?(region==='TR'?(p.price_byn_tr??p.price_byn):p.price_byn):null
+        const content=<><div className={'market-plan-art market-plan-art--'+plan.id}>
+          {plan.id==='eaplay'?<span className="market-ea-mark">EA<span> PLAY</span></span>:<><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 3h14v14h14v14H31v14H17V31H3V17h14z" fill="currentColor"/><path d="M20 12h8l-4-6zM8 21h7v7H8zM35 24a4 4 0 1 0 8 0 4 4 0 1 0-8 0M21 35l6 6m0-6-6 6" fill="none" stroke="#17202a" strokeWidth="1.5"/></svg><span>PlayStation Plus</span></>}
+          <strong>{plan.title}</strong>
+        </div><div className="market-plan-body"><p>{plan.detail}</p><div className="market-plan-bottom"><strong>{price!=null?formatBYN(price):'Недоступно'}</strong><span>{p&&price!=null?'Выбрать ›':'Нет в наличии'}</span></div></div></>
+        return p&&price!=null?<Link className="market-plan-card" key={plan.id} to={'/product/'+p.id} aria-label={plan.title+' '+period+' мес. '+formatBYN(price)}>{content}</Link>:<div className="market-plan-card is-unavailable" key={plan.id}>{content}</div>
+      })}</div>}
+  </section>
 }
-
-
