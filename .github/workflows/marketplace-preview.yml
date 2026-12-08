@@ -1,7 +1,7 @@
 name: Marketplace preview checks
 on:
   push:
-    branches: ['test/gamestore-marketplace-ui', 'test/marketplace-sections-v2', 'preview/gamestore-marketplace-ui']
+    branches: ['test/gamestore-marketplace-ui', 'test/marketplace-sections-v2', 'test/marketplace-sections-v3', 'preview/gamestore-marketplace-ui']
   workflow_dispatch:
 permissions:
   contents: read
