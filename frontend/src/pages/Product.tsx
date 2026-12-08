@@ -164,7 +164,7 @@ export default function ProductPage() {
     : null
 
   return (
-    <div style={{ background: 'var(--bg-main)', minHeight: 'var(--app-h, 100dvh)', paddingBottom: 'calc(var(--nav-h) + 72px)' }}>
+    <div className="market-product-page" style={{ background: 'var(--bg-main)', minHeight: 'var(--app-h, 100dvh)', paddingBottom: 'calc(var(--nav-h) + 72px)' }}>
 
       {/* ── Overlaid top buttons ── */}
       <div style={{
@@ -202,7 +202,7 @@ export default function ProductPage() {
       </div>
 
       {/* ── Hero cover ── */}
-      <div style={{
+      <div className="market-product-cover" style={{
         width: '100%', background: 'var(--bg-card)',
         position: 'relative', overflow: 'hidden',
       }}>
@@ -257,7 +257,7 @@ export default function ProductPage() {
 
         {/* Price */}
         <div style={{ display: 'flex', alignItems: 'baseline', gap: 10, marginBottom: product.discount_until && pct > 0 ? 6 : 20, flexWrap: 'wrap' }}>
-          <span style={{
+          <span className="market-product-price" style={{
             fontSize: 30, fontWeight: 900, letterSpacing: -0.5,
             color: '#00b37a',
           }}>{formatBYN(currentByn)}</span>
