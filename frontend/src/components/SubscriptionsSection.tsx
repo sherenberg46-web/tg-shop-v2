@@ -46,7 +46,7 @@ export default function SubscriptionsSection(){
           const candidates=matched(plan,period)
           const p=candidates.find(p=>regionOf(p.title)===region)??candidates.find(p=>regionOf(p.title)===null)
           const price=p?(regionOf(p.title)===region?p.price_byn:region==='TR'?p.price_byn_tr:p.price_byn):null
-          const src='/images/'+artwork[plan]+'-market.webp'
+          const src='/images/'+artwork[plan]+'-store.webp'
           const content=<><div className="market-service-cover"><img src={src} alt="" width={800} height={450} loading="lazy" decoding="async"/></div><div className="market-plan-body"><strong className="market-service-title">{plan}</strong><p>{detail[plan]||g.subtitle} · {period} мес.</p><div className="market-plan-bottom"><strong>{price!=null?formatBYN(price):'Недоступно'}</strong><span>{p&&price!=null?'Выбрать ›':'Нет в наличии'}</span></div></div></>
           return p&&price!=null?<Link key={plan} to={'/product/'+p.id} className="market-plan-card" aria-label={plan+' '+period+' мес. '+formatBYN(price)}>{content}</Link>:<div key={plan} className="market-plan-card is-unavailable">{content}</div>
         })}</div>
