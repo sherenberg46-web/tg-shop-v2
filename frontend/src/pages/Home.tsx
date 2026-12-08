@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import api from '@/api'
 import type { Product } from '@/types'
 import { useStore } from '@/store'
@@ -81,7 +81,9 @@ export default function Home() {
   const nav = useNavigate()
   const region = useStore(s => s.region)
   const [platform, setPlatform] = useState<Platform>('all')
-  const [view, setView] = useState<View>('home')
+  const [params, setParams] = useSearchParams()
+  const view: View = params.get('section') === 'subs' ? 'subs' : params.get('section') === 'wallet' ? 'wallet' : 'home'
+  const setView = (next: View) => setParams(next === 'home' ? {} : { section: next })
   const [deals, setDeals] = useState<Shelf>(emptyShelf)
   const [newGames, setNewGames] = useState<Shelf>(emptyShelf)
   const [preorders, setPreorders] = useState<Shelf>(emptyShelf)
@@ -109,7 +111,7 @@ export default function Home() {
   const loading = [deals, newGames, top, preorders].some(s => s.status === 'loading')
   const failed = [deals, newGames, top, preorders].some(s => s.status === 'error')
 
-  const scrollTop = () => document.body.scrollTo({ top: 0, behavior: 'auto' })
+  const scrollTop = () => { window.scrollTo({ top: 0, behavior: 'auto' }); document.body.scrollTo({ top: 0, behavior: 'auto' }) }
   const openView = (next: View) => { setView(next); scrollTop() }
   const selectPlatform = (next: Platform) => { setPlatform(next); setView('home'); scrollTop() }
   const tiles: { kind: Tile; label: string; action: () => void }[] = [
