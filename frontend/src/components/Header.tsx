@@ -48,8 +48,8 @@ export default function Header() {
       <div className="header__top">
         {/* Logo */}
         <a className="logo" href="/" onClick={e => { e.preventDefault(); navigate('/') }}>
-          <img src="/my-logo.jpg" alt="GAME STORE" style={{ height: 64, width: 64, borderRadius: 6, objectFit: 'contain' }} />
-          <span className="logo__text">GAME STORE{import.meta.env.VITE_PREVIEW_MODE === "true" && <small style={{display:"block",fontSize:10,color:"#ffd33f",WebkitTextFillColor:"#ffd33f",letterSpacing:".5px"}}>ТЕСТ · ЦЕНЫ УСЛОВНЫЕ</small>}</span>
+          <span className="market-logo-crop"><img src="/my-logo.jpg" alt="GAME STORE" style={{ height: 64, width: 64, borderRadius: 6, objectFit: 'contain' }} /></span>
+          <span className="logo__text">GAME STORE{import.meta.env.VITE_PREVIEW_MODE === "true" && <small style={{display:"block",fontSize:8,color:"#aab5c8",WebkitTextFillColor:"#aab5c8",letterSpacing:".2px"}}>ТЕСТ · ЦЕНЫ УСЛОВНЫЕ</small>}</span>
         </a>
 
         {/* Region selector */}
