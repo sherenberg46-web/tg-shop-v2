@@ -88,3 +88,46 @@ main.page.marketplace-home {
 .market-card-link:focus-visible { outline: 3px solid #ffd33f; outline-offset: -3px; }
 .market-platform:focus-visible, .market-quick:focus-visible, .market-hero-slide:focus-visible, .market-favourite:focus-visible { outline: 2px solid #ffd33f; outline-offset: -2px; }
 .market-favourite:disabled { opacity: .65; }
+
+/* Service cards: same visual system as approved marketplace header. */
+.market-service-section{margin:24px 0 28px;min-width:0}
+.market-service-region{font-size:12px;color:#dbe4f5;padding:6px 9px;border:1px solid #40516e;border-radius:8px;white-space:nowrap}
+.market-service-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:5px;background:#182235;border:1px solid #33415b;border-radius:12px;margin:0 0 13px}
+.market-service-tabs button{color:#b8c6dc;font-size:13px;font-weight:750;min-height:40px;border-radius:8px;padding:4px;min-width:0}
+.market-service-tabs button[aria-pressed=true]{background:#ffd33f;color:#182235;box-shadow:0 2px 8px #0003}
+.market-wallet-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+.market-wallet-tabs button{font-size:clamp(10px,2.8vw,13px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.market-wallet-tabs button span{font-size:18px}
+.market-plan-grid,.market-wallet-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.market-plan-card,.market-wallet-card{min-width:0;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;background:#182234;border:1px solid #334463;color:#fff;text-decoration:none;box-shadow:0 4px 14px #0003}
+.market-plan-card:active,.market-wallet-card:active{transform:scale(.98)}
+.market-plan-art{position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;min-height:124px;overflow:hidden;padding:13px;background:linear-gradient(135deg,#293853,#121d32);color:#ffe166;isolation:isolate}
+.market-plan-art:before,.market-wallet-art:before{content:'';position:absolute;z-index:-1;width:145px;height:145px;right:-55px;top:-45px;border:20px solid #ffffff14;border-radius:32px;transform:rotate(35deg)}
+.market-plan-art svg{width:31px;height:31px;filter:drop-shadow(0 3px 3px #0003)}
+.market-plan-art>span{font-size:10px;font-weight:800;letter-spacing:.3px}
+.market-plan-art strong{font-size:clamp(19px,5.6vw,25px);line-height:1.1;font-weight:900;letter-spacing:-.6px}
+.market-plan-art--essential{background:linear-gradient(145deg,#f9d351,#b78318);color:#202b3d}
+.market-plan-art--extra{background:linear-gradient(145deg,#405eaf,#233969);color:#fff0a3}
+.market-plan-art--deluxe{background:linear-gradient(145deg,#40365c,#121827);color:#ffe09b}
+.market-plan-art--eaplay{background:linear-gradient(145deg,#a33b55,#582640);color:#fff}
+.market-ea-mark{font-size:20px!important;font-weight:900;letter-spacing:-1px}
+.market-ea-mark span{font-size:12px;font-weight:700;letter-spacing:0}
+.market-plan-body,.market-wallet-body{padding:10px;display:flex;flex-direction:column;gap:10px;flex:1}
+.market-plan-body p{font-size:11px;color:#b8c5da;line-height:1.35;min-height:30px}
+.market-plan-bottom,.market-wallet-body{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:5px}
+.market-plan-bottom{margin-top:auto}
+.market-plan-bottom strong,.market-wallet-body strong{color:#ffd33f;font-size:15px;font-weight:900}
+.market-plan-bottom span,.market-wallet-body>span{font-size:11px;color:#e2e8f3;font-weight:700}
+.market-wallet-art{min-height:112px;position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:5px;padding:13px;background:linear-gradient(135deg,#154494,#152945);color:#fff}
+.market-wallet-art--tr{background:linear-gradient(135deg,#90394c,#35243d)}
+.market-wallet-art--pl{background:linear-gradient(135deg,#674469,#25283c)}
+.market-wallet-art--in{background:linear-gradient(135deg,#a85c29,#323341)}
+.market-wallet-brand{font-size:10px;font-weight:750;max-width:80%}
+.market-wallet-flag{position:absolute;right:10px;top:10px;font-size:18px}
+.market-wallet-art strong{font-size:clamp(21px,6vw,28px);font-weight:900;letter-spacing:-.7px;overflow-wrap:anywhere}
+.market-wallet-art small{font-size:10px;color:#e1e9f8}
+.market-wallet-body{flex-direction:row}
+.market-service-status{padding:18px 12px;border:1px solid #33415b;border-radius:12px;background:#182234;color:#b8c5da;font-size:13px;text-align:center}
+.market-service-status button{color:#ffd33f;font-weight:700;padding:6px}
+.market-plan-card.is-unavailable,.market-wallet-card.is-unavailable{opacity:.65}
+@media(max-width:330px){.market-plan-art,.market-wallet-art{padding:9px}.market-plan-body,.market-wallet-body{padding:8px}.market-wallet-flag{font-size:15px;right:6px}}
