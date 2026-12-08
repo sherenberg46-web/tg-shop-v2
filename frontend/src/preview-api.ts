@@ -37,7 +37,7 @@ const subscriptions: Product[] = tiers.flatMap(tier=>[1,3,12].flatMap((period,j)
   const id=(region==='UA'?tier.uaIds:tier.trIds)[j]
   if(!price||!id)return []
   const title=tier.title+' '+period+' мес. '+region
-  return [{...game(id,title,'PS5',price,0,1091500),description:'Подписка '+tier.title+' на '+period+' мес. для аккаунта '+region+'. Тестовое оформление без реальных заказов.',product_type:'subscription',price_byn_tr:price,image_url:'/images/'+tier.image+'-wide.jpg'}]
+  return [{...game(id,title,'PS5',price,0,1091500),description:'Подписка '+tier.title+' на '+period+' мес. для аккаунта '+region+'. Тестовое оформление без реальных заказов.',product_type:'subscription',price_byn_tr:price,image_url:'/images/'+tier.image+'-market.webp'}]
 })))
 const products: Product[] = [
   game(1,'Cyberpunk 2077','PS5',60,60,1091500),

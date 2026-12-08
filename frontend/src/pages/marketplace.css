@@ -144,17 +144,17 @@ main.page.marketplace-home {
 .market-service-group{margin:24px 0 30px}
 .market-service-duration{font-size:12px;color:#b8c5da;margin-bottom:12px}
 .market-single-plan{grid-template-columns:minmax(0,1fr)}
-.market-single-plan .market-plan-card{display:grid;grid-template-columns:46% 1fr;align-items:stretch}
-.market-service-cover{display:grid;place-items:center;background:#111b2c;aspect-ratio:16/10;overflow:hidden}
+.market-single-plan .market-plan-card{display:grid;grid-template-columns:46% minmax(0,1fr);align-items:center}
+.market-service-cover{width:100%;aspect-ratio:16/9;overflow:hidden}
 .market-service-cover img{width:100%;height:100%;object-fit:contain;display:block}
-.market-single-plan .market-service-cover{aspect-ratio:auto;min-height:110px}
 .market-service-title{font-weight:800;color:#f3f6fc;font-size:14px}
-/* Wallet assets are portrait (e.g. 1024 × 1536), not landscape banners.
-   Keep them in a definite-size frame; an absolute image cannot expand the grid row. */
-.market-wallet-card .market-service-cover{position:relative;display:block;width:100%;min-width:0;min-height:0;aspect-ratio:8/9;flex:none;background:#10182b}
-.market-wallet-card .market-service-cover img{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center}
-.market-wallet-body{padding:8px;gap:4px}
-.market-wallet-body .market-service-title{width:100%}
+.market-wallet-grid{grid-template-columns:repeat(2,minmax(0,108px));gap:8px}
+@media(min-width:360px){.market-wallet-grid{grid-template-columns:repeat(3,minmax(0,116px))}}
+.market-wallet-card .market-service-cover{aspect-ratio:7/9;flex:none;background:#10182b}
+.market-wallet-body{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:center;gap:2px 4px;padding:6px 7px;min-height:49px}
+.market-wallet-body .market-service-title{grid-column:1/-1;font-size:12px}
+.market-wallet-body strong{font-size:14px}
+.market-wallet-chevron{line-height:1}
 .market-product-page{--bg-main:#0e1422;--bg-card:#182234;--border:#33415b;--grad-start:#ffd33f;--text-primary:#f6f8fd;--text-secondary:#b8c5da}
 .market-product-page .btn-grad{background:#ffd33f;color:#182235;box-shadow:none}
 .market-product-page .market-product-price{color:#ffd33f!important}
