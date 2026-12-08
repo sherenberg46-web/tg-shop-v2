@@ -1,207 +1,51 @@
-import { useEffect, useState } from "react"
-import { useNavigate } from "react-router-dom"
-import api from "@/api"
-import type { Product } from "@/types"
+import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
+import api from '@/api'
+import type { Product } from '@/types'
+import { formatBYN } from '@/utils/price'
 
-type WalletRegion = "UA" | "TR" | "PL" | "IN"
-
-const TABS: { id: WalletRegion; flag: string; label: string }[] = [
-  { id: "UA", flag: "🇺🇦", label: "Украина" },
-  { id: "TR", flag: "🇹🇷", label: "Турция" },
-  { id: "PL", flag: "🇵🇱", label: "Польша" },
-  { id: "IN", flag: "🇮🇳", label: "Индия" },
-]
-
-/** Detect wallet region from product title (matched to real DB titles) */
-function detectRegion(title: string): WalletRegion | null {
-  const t = title.toLowerCase()
-  // Ukraine: "store ua" or "гривен" / "грн"
-  if (t.includes("store ua") || t.includes("гривен") || t.includes("грн")) return "UA"
-  // Turkey: "store tl" or "лир" (Turkish lira)
-  if (t.includes("store tl") || t.includes(" лир") || t.includes("лиры") || t.includes("лирах")) return "TR"
-  // Poland: "store pl" or "злот" / "pln"
-  if (t.includes("store pl") || t.includes("злот") || t.includes("pln")) return "PL"
-  // India: "store in" or "рупи" / "inr"
-  if (t.includes("store in") || t.includes("рупи") || t.includes("inr")) return "IN"
+type WalletRegion = 'UA'|'TR'|'PL'|'IN'
+const tabs = [
+  {id:'UA',flag:'🇺🇦',label:'Украина',currency:'₴'},
+  {id:'TR',flag:'🇹🇷',label:'Турция',currency:'₺'},
+  {id:'PL',flag:'🇵🇱',label:'Польша',currency:'zł'},
+  {id:'IN',flag:'🇮🇳',label:'Индия',currency:'₹'},
+] as const
+function detectRegion(title: string): WalletRegion|null {
+  const t=title.toLowerCase()
+  if (/store ua|гривен|грн|uah/.test(t)) return 'UA'
+  if (/store (?:tl|tr)|лир|try/.test(t)) return 'TR'
+  if (/store pl|злот|pln|\bzl\b/.test(t)) return 'PL'
+  if (/store in|рупи|inr/.test(t)) return 'IN'
   return null
 }
-
-/** Extract the first standalone number from a product title */
-function extractAmount(title: string): number | null {
-  const m = title.match(/\b(\d+)\b/)
-  return m ? parseInt(m[1], 10) : null
-}
-
-/** Map product title to a local image in /images/ */
-function localImage(title: string): string | null {
-  const t = title.toLowerCase()
-  const n = extractAmount(t)
-  if (n === null) return null
-
-  const isUA = t.includes("гривен") || t.includes("грн") || t.includes("store ua")
-  const isTR = t.includes("store tl") || t.includes("лир")
-  const isPL = t.includes("store pl") || t.includes("злот") || t.includes("pln") || t.includes(" zl")
-  const isIN = t.includes("store in") || t.includes("рупи") || t.includes("inr")
-
-  if (isUA) {
-    const UA: Record<number, string> = {
-      400:  "/images/topup-400uah.jpg",
-      600:  "/images/topup600-uah.jpg",
-      1000: "/images/topup1000-uah.jpg",
-      2000: "/images/topup2000-uah.jpg",
-      3000: "/images/topup3000-uah.jpg",
-      4000: "/images/topup4000-uah.jpg",
-    }
-    return UA[n] ?? null
-  }
-  if (isTR) {
-    const TR: Record<number, string> = {
-      250:  "/images/topup250-tr.jpg",
-      500:  "/images/topup500-tr.jpg",
-      750:  "/images/topup750-tr.jpg",
-      1000: "/images/topup1000-tr.jpg",
-      1500: "/images/topup1500-tr.jpg",
-      2000: "/images/topup2000-tr.jpg",
-      2500: "/images/topup2500-tr.jpg",
-      3000: "/images/topup3000-tr.jpg",
-      4000: "/images/topup4000-tr.jpg",
-      5000: "/images/topup5000-tr.jpg",
-    }
-    return TR[n] ?? null
-  }
-  if (isPL) {
-    const PL: Record<number, string> = {
-      50:   "/images/topup50-zl.jpg",
-      100:  "/images/topup100-zl.jpg",
-      200:  "/images/topup200-zl.jpg",
-      300:  "/images/topup300-zl.jpg",
-      350:  "/images/topup350-zl.jpg",
-      500:  "/images/topup500-zl.jpg",
-      650:  "/images/topup650-zl.jpg",
-      900:  "/images/topup900-zl.jpg",
-      1100: "/images/topup1100-zl.jpg",
-    }
-    return PL[n] ?? null
-  }
-  if (isIN) {
-    const IN: Record<number, string> = {
-      1000: "/images/topup1000-inr.jpg",
-      2000: "/images/topup2000-inr.jpg",
-      3000: "/images/topup3000-inr.jpg",
-      4000: "/images/topup4000-inr.jpg",
-      5000: "/images/topup5000-inr.jpg",
-      6000: "/images/topup6000-inr.jpg",
-      7000: "/images/topup7000-inr.jpg",
-      8000: "/images/topup8000-inr.jpg",
-      9000: "/images/topup9000-inr.jpg",
-    }
-    return IN[n] ?? null
-  }
-  return null
-}
+const amountOf = (title:string) => Number(title.match(/\b\d+(?:[\s\u00a0]\d{3})*\b/)?.[0].replace(/\s/g,'') ?? 0)
 
 export default function TopUpSection() {
-  const nav = useNavigate()
-  const [products, setProducts] = useState<Product[]>([])
-  const [activeTab, setActiveTab] = useState<WalletRegion>("UA")
-
-  useEffect(() => {
-    api
-      .get<Product[]>("/products", { params: { product_type: "topup", limit: 100 } })
-      .then((res) => setProducts(Array.isArray(res.data) ? res.data : []))
-      .catch((err) => console.error(err))
-  }, [])
-
-  // Only show products whose region is detected AND matches the active tab
-  const visible = products.filter((p) => detectRegion(p.title) === activeTab)
-
-  if (!products.length) return null
-
-  return (
-    <section style={{ marginTop: 24 }}>
-      <h2 style={{ fontSize: 24, fontWeight: 800, marginBottom: 12 }}>
-        Пополнение кошелька
-      </h2>
-
-      {/* Region tabs */}
-      <div style={{ display: "flex", gap: 8, marginBottom: 16, overflowX: "auto", scrollbarWidth: "none" }}>
-        {TABS.map((tab) => (
-          <button
-            key={tab.id}
-            onClick={() => setActiveTab(tab.id)}
-            style={{
-              flexShrink: 0,
-              padding: "6px 14px",
-              borderRadius: 20,
-              border: "1.5px solid",
-              borderColor: activeTab === tab.id ? "transparent" : "var(--border)",
-              background: activeTab === tab.id ? "var(--gradient)" : "var(--bg-card)",
-              color: activeTab === tab.id ? "#fff" : "var(--text-secondary)",
-              fontWeight: 700,
-              fontSize: 13,
-              cursor: "pointer",
-              display: "flex",
-              alignItems: "center",
-              gap: 5,
-            }}
-          >
-            {tab.flag} {tab.label}
-          </button>
-        ))}
-      </div>
-
-      {/* Product grid */}
-      {visible.length === 0 ? (
-        <div style={{
-          textAlign: "center",
-          padding: "32px 0",
-          color: "var(--text-secondary)",
-          fontSize: 14,
-        }}>
-          Нет товаров для этого региона
-        </div>
-      ) : (
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 14 }}>
-          {visible.map((product) => {
-            const img = localImage(product.title) ?? product.image_url ?? undefined
-            return (
-              <div
-                key={product.id}
-                onClick={() => nav(`/product/${product.id}`)}
-                style={{
-                  background: "var(--bg-card)",
-                  padding: 14,
-                  borderRadius: 16,
-                  textAlign: "center",
-                  cursor: "pointer",
-                  border: "1px solid var(--border)",
-                }}
-              >
-                <img
-                  src={img}
-                  alt={product.title}
-                  style={{
-                    width: "100%",
-                    height: 130,
-                    objectFit: "contain",
-                    marginBottom: 10,
-                    borderRadius: 10,
-                  }}
-                  onError={(e) => {
-                    (e.currentTarget as HTMLImageElement).style.display = "none"
-                  }}
-                />
-                <div style={{ fontSize: 14, fontWeight: 700, marginBottom: 6, lineHeight: 1.3 }}>
-                  {product.title}
-                </div>
-                <div style={{ color: "#00e0c6", fontWeight: 800, fontSize: 18 }}>
-                  {product.price_byn} BYN
-                </div>
-              </div>
-            )
-          })}
-        </div>
-      )}
-    </section>
-  )
+  const [items,setItems]=useState<Product[]>([])
+  const [region,setRegion]=useState<WalletRegion>('UA')
+  const [state,setState]=useState<'loading'|'ready'|'error'>('loading')
+  const [retry,setRetry]=useState(0)
+  useEffect(()=>{
+    const controller=new AbortController()
+    setState('loading')
+    api.get<Product[]>('/products',{params:{product_type:'topup',limit:100},signal:controller.signal})
+      .then(r=>{if(!controller.signal.aborted){setItems(Array.isArray(r.data)?r.data:[]);setState('ready')}})
+      .catch(()=>{if(!controller.signal.aborted)setState('error')})
+    return ()=>controller.abort()
+  },[retry])
+  const selected=tabs.find(t=>t.id===region)!
+  const visible=items.filter(p=>detectRegion(p.title)===region).sort((a,b)=>amountOf(a.title)-amountOf(b.title))
+  return <section className="market-service-section" aria-label="Пополнение кошелька">
+    <div className="market-section-head"><div><h2>Пополнение кошелька</h2><p>Выберите страну аккаунта и номинал</p></div></div>
+    <div className="market-service-tabs market-wallet-tabs" aria-label="Регион пополнения">
+      {tabs.map(t=><button key={t.id} aria-pressed={t.id===region} onClick={()=>setRegion(t.id)}><span>{t.flag}</span>{t.label}</button>)}
+    </div>
+    {state==='loading'?<p className="market-service-status" role="status">Загрузка номиналов…</p>:state==='error'?<div className="market-service-status" role="status">Не удалось загрузить номиналы. <button onClick={()=>setRetry(n=>n+1)}>Повторить</button></div>:visible.length===0?<p className="market-service-status" role="status">Нет доступных номиналов для региона {selected.label}.</p>:
+      <div className="market-wallet-grid">{visible.map(p=>{
+        const amount=amountOf(p.title)
+        const content=<><div className={'market-wallet-art market-wallet-art--'+region.toLowerCase()}><span className="market-wallet-brand">PlayStation Store</span><span className="market-wallet-flag">{selected.flag}</span><strong>{amount?amount.toLocaleString('ru-RU')+' '+selected.currency:p.title}</strong><small>Пополнение баланса</small></div><div className="market-wallet-body"><strong>{p.price_byn!=null?formatBYN(p.price_byn):'Недоступно'}</strong><span>{p.price_byn!=null?'Выбрать ›':'Нет в наличии'}</span></div></>
+        return p.price_byn!=null?<Link key={p.id} to={'/product/'+p.id} className="market-wallet-card" aria-label={p.title+' '+formatBYN(p.price_byn)}>{content}</Link>:<div key={p.id} className="market-wallet-card is-unavailable">{content}</div>
+      })}</div>}
+  </section>
 }
