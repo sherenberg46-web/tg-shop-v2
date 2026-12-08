@@ -3,7 +3,7 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm ci --no-audit --no-fund
 COPY . .
-RUN apk add --no-cache imagemagick && sh scripts/optimize-wallet-images.sh
+RUN apk add --no-cache python3 py3-pillow && python3 scripts/optimize-wallet-images.py
 ENV VITE_PREVIEW_MODE=true
 ENV VITE_API_URL=/api/v1
 RUN npm run build
