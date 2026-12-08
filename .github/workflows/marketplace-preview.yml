@@ -1,7 +1,7 @@
 name: Marketplace preview checks
 on:
   push:
-    branches: ['test/gamestore-marketplace-ui']
+    branches: ['test/gamestore-marketplace-ui', 'test/marketplace-sections-v2', 'preview/gamestore-marketplace-ui']
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,7 +22,8 @@ jobs:
       - run: npm ci
       - run: npm run build
         env:
-          VITE_API_URL: http://127.0.0.1:4173/api/v1
+          VITE_PREVIEW_MODE: 'true'
+          VITE_API_URL: /api/v1
       - run: npm install --no-save --package-lock=false @playwright/test
       - run: npx playwright install --with-deps chromium webkit
       - name: Test mobile storefront with isolated mock API
