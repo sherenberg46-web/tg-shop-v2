@@ -40,7 +40,7 @@ export default function SubscriptionsSection() {
   return <section className="market-service-section" aria-label="Подписки PS Plus">
     <div className="market-section-head"><div><h2>Подписки PS Plus</h2><p>Больше возможностей для игры</p></div><span className="market-service-region">{region === 'UA' ? '🇺🇦 UA' : '🇹🇷 TR'}</span></div>
     <div className="market-service-tabs" aria-label="Срок подписки">
-      {[1,3,12].map(p => <button key={p} aria-pressed={period===p} onClick={()=>setPeriod(p)}>{p} {p===1?'мес.':p===3?'мес.':'мес.'}</button>)}
+      {[1,3,12].map(p => <button key={p} aria-pressed={period===p} onClick={()=>setPeriod(p)}>{p} мес.</button>)}
     </div>
     {state === 'loading' ? <p className="market-service-status" role="status">Загрузка подписок…</p> : state === 'error' ? <div className="market-service-status" role="status">Не удалось загрузить подписки. <button onClick={()=>setRetry(n=>n+1)}>Повторить</button></div> :
       <div className="market-plan-grid">{plans.filter(plan=>plan.id!=='eaplay'||period!==3).map(plan=>{
