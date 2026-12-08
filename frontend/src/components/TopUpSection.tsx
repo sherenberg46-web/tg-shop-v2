@@ -44,7 +44,7 @@ export default function TopUpSection() {
     {state==='loading'?<p className="market-service-status" role="status">Загрузка номиналов…</p>:state==='error'?<div className="market-service-status" role="status">Не удалось загрузить номиналы. <button onClick={()=>setRetry(n=>n+1)}>Повторить</button></div>:visible.length===0?<p className="market-service-status" role="status">Нет доступных номиналов для региона {selected.label}.</p>:
       <div className="market-wallet-grid">{visible.map(p=>{
         const amount=amountOf(p.title)
-        const content=<><div className="market-service-cover"><img src={p.image_url||undefined} alt={p.title} loading="lazy"/></div><div className="market-wallet-body"><span className="market-service-title">{amount.toLocaleString('ru-RU')} {selected.currency}</span><strong>{p.price_byn!=null?formatBYN(p.price_byn):'Недоступно'}</strong><span>{p.price_byn!=null?'Выбрать ›':'Нет в наличии'}</span></div></>
+        const content=<><div className="market-service-cover"><img src={p.image_url||undefined} alt={p.title} loading="lazy" decoding="async"/></div><div className="market-wallet-body"><span className="market-service-title">{amount.toLocaleString('ru-RU')} {selected.currency}</span><strong>{p.price_byn!=null?formatBYN(p.price_byn):'Недоступно'}</strong><span>{p.price_byn!=null?'Выбрать ›':'Нет в наличии'}</span></div></>
         return p.price_byn!=null?<Link key={p.id} to={'/product/'+p.id} className="market-wallet-card" aria-label={p.title+' '+formatBYN(p.price_byn)}>{content}</Link>:<div key={p.id} className="market-wallet-card is-unavailable">{content}</div>
       })}</div>}
   </section>

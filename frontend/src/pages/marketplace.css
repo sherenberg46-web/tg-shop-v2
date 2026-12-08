@@ -151,8 +151,9 @@ main.page.marketplace-home {
 .market-service-title{font-weight:800;color:#f3f6fc;font-size:14px}
 /* Wallet assets are portrait (e.g. 1024 × 1536), not landscape banners.
    Keep them in a definite-size frame; an absolute image cannot expand the grid row. */
-.market-wallet-card .market-service-cover{position:relative;display:block;width:100%;min-width:0;min-height:0;aspect-ratio:2/3;flex:none;background:#10182b}
+.market-wallet-card .market-service-cover{position:relative;display:block;width:100%;min-width:0;min-height:0;aspect-ratio:8/9;flex:none;background:#10182b}
 .market-wallet-card .market-service-cover img{position:absolute;inset:0;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;object-position:center}
+.market-wallet-body{padding:8px;gap:4px}
 .market-wallet-body .market-service-title{width:100%}
 .market-product-page{--bg-main:#0e1422;--bg-card:#182234;--border:#33415b;--grad-start:#ffd33f;--text-primary:#f6f8fd;--text-secondary:#b8c5da}
 .market-product-page .btn-grad{background:#ffd33f;color:#182235;box-shadow:none}
