@@ -42,7 +42,7 @@ export default function HeroBanner({ products = [], loading = false }: Props) {
     })),
     ...products.filter(p => p.image_url && !p.is_preorder).slice(0,3).map(p => {
       const price = region === 'TR' ? p.price_byn_tr ?? p.price_byn : p.price_byn
-      return { id: 'game-'+p.id, title: p.title, subtitle: price != null ? formatBYN(price) : 'Подробнее об игре', image: p.image_url ?? undefined,
+      return { id: 'game-'+p.id, title: p.title, subtitle: price != null ? formatBYN(price) : 'Подробнее об игре', image: p.image_url?.replace(/library_600x900\.jpg$/, "header.jpg") ?? undefined,
         link: '/product/'+p.id, kicker: p.discount_pct > 0 ? 'Скидка до '+p.discount_pct+'%' : 'В каталоге', cta: 'Подробнее' }
     })
   ]
@@ -85,7 +85,7 @@ export default function HeroBanner({ products = [], loading = false }: Props) {
   }
   return <section className="market-hero" aria-label="Акции и предложения">
     <div ref={track} className="market-hero-track" onScroll={updateCurrent} onPointerDown={() => { pausedUntil.current = Date.now()+15000 }} onFocusCapture={() => { pausedUntil.current = Date.now()+15000 }}>
-      {slides.map((s,i) => <button type="button" key={s.id} className="market-hero-slide" style={s.gradient ? {background: s.gradient} : undefined} onClick={() => activate(s.link)} disabled={!s.link}>
+      {slides.map((s,i) => <button type="button" key={s.id} className={"market-hero-slide "+(s.id.startsWith("game-")?"market-hero-game":"market-hero-promo")} style={s.gradient ? {background: s.gradient} : undefined} onClick={() => activate(s.link)} disabled={!s.link}>
         {s.image && <img src={s.image} alt="" loading={i === 0 ? 'eager' : 'lazy'} onError={e => {e.currentTarget.style.display = 'none'}}/>}
         <span className="market-hero-shade"/>
         <span className="market-hero-copy"><span className="market-hero-kicker">{s.kicker}</span><span className="market-hero-title">{s.title}</span>{s.subtitle && <span className="market-hero-sub">{s.subtitle}</span>}{s.link && <span className="market-hero-cta">{s.cta} ›</span>}</span>
