@@ -28,7 +28,7 @@ const tiers = [
   {title:'PS Plus Essential',image:'ps-essential',ua:[40,80,160],tr:[55,140,290],uaIds:[35269,35270,35275],trIds:[35211,35212,35213]},
   {title:'PS Plus Extra',image:'ps-extra',ua:[50,120,260],tr:[80,185,450],uaIds:[35273,35276,35277],trIds:[35208,35209,35210]},
   {title:'PS Plus Deluxe',image:'ps-deluxe',ua:[60,130,280],tr:[80,190,530],uaIds:[35274,35278,35279],trIds:[35205,35206,35207]},
-  {title:'EA Play',image:'ea-play',ua:[40,0,120],tr:[35,0,145],uaIds:[35280,0,35281],trIds:[35214,0,35215]},
+  {title:'EA Play',image:'ea-play-standard',ua:[40,0,120],tr:[35,0,145],uaIds:[35280,0,35281],trIds:[35214,0,35215]},
   {title:'Ubisoft+ Classics',image:'ubisoft-classics',ua:[30,0,0],tr:[35,0,0],uaIds:[96179,0,0],trIds:[96180,0,0]},
   {title:'GTA+',image:'gta-plus',ua:[35,0,0],tr:[35,0,0],uaIds:[96177,0,0],trIds:[96178,0,0]},
 ]

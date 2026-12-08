@@ -11,7 +11,7 @@ const groups = [
   {id:'ubi',title:'Ubisoft+ Classics',subtitle:'Коллекция игр Ubisoft',periods:[1],plans:['Ubisoft+ Classics']},
   {id:'gta',title:'GTA+',subtitle:'Преимущества для GTA Online',periods:[1],plans:['GTA+']},
 ]
-const artwork: Record<string,string> = {'Essential':'ps-essential','Extra':'ps-extra','Deluxe':'ps-deluxe','EA Play':'ea-play','Ubisoft+ Classics':'ubisoft-classics','GTA+':'gta-plus'}
+const artwork: Record<string,string> = {'Essential':'ps-essential','Extra':'ps-extra','Deluxe':'ps-deluxe','EA Play':'ea-play-standard','Ubisoft+ Classics':'ubisoft-classics','GTA+':'gta-plus'}
 const detail:Record<string,string>={'Essential':'Онлайн и ежемесячные игры','Extra':'Каталог игр и преимущества Essential','Deluxe':'Классика и пробные версии'}
 function periodOf(title:string){const t=title.toLowerCase();if(/год|year|annual/.test(t))return 12;return Number(t.match(/(?:^|\D)(12|3|1)\s*(?:мес|month|mo\b|m\b)/)?.[1]??0)}
 function regionOf(title:string){return /\bTR\b|турци|🇹🇷/i.test(title)?'TR':/\bUA\b|украин|🇺🇦/i.test(title)?'UA':null}
