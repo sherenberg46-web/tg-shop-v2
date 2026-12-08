@@ -131,3 +131,26 @@ main.page.marketplace-home {
 .market-service-status button{color:#ffd33f;font-weight:700;padding:6px}
 .market-plan-card.is-unavailable,.market-wallet-card.is-unavailable{opacity:.65}
 @media(max-width:330px){.market-plan-art,.market-wallet-art{padding:9px}.market-plan-body,.market-wallet-body{padding:8px}.market-wallet-flag{font-size:15px;right:6px}}
+
+/* Original store art, no distortion or forced center crop. */
+.market-logo-crop{display:grid;place-items:center;width:48px;height:48px;flex:none;overflow:hidden;clip-path:circle(48%);border-radius:50%}
+.header--marketplace .market-logo-crop img{transform:scale(1.62);border-radius:0!important}
+.market-hero-slide>img{object-fit:contain;object-position:center right}
+.market-hero-game>img{width:56%;left:auto;object-fit:contain;object-position:center}
+.market-hero-game .market-hero-copy{width:60%;z-index:1}
+.market-hero-game .market-hero-shade{background:linear-gradient(90deg,#101a30 0%,#101a30 39%,#101a3000 64%)}
+.market-hero-promo .market-hero-shade{background:linear-gradient(90deg,#101a30e0 0%,#101a3080 40%,transparent 75%)}
+.market-region-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+.market-service-group{margin:24px 0 30px}
+.market-service-duration{font-size:12px;color:#b8c5da;margin-bottom:12px}
+.market-single-plan{grid-template-columns:minmax(0,1fr)}
+.market-single-plan .market-plan-card{display:grid;grid-template-columns:46% 1fr;align-items:stretch}
+.market-service-cover{display:grid;place-items:center;background:#111b2c;aspect-ratio:16/10;overflow:hidden}
+.market-service-cover img{width:100%;height:100%;object-fit:contain;display:block}
+.market-single-plan .market-service-cover{aspect-ratio:auto;min-height:110px}
+.market-service-title{font-weight:800;color:#f3f6fc;font-size:14px}
+.market-wallet-body .market-service-title{width:100%}
+.market-product-page{--bg-main:#0e1422;--bg-card:#182234;--border:#33415b;--grad-start:#ffd33f;--text-primary:#f6f8fd;--text-secondary:#b8c5da}
+.market-product-page .btn-grad{background:#ffd33f;color:#182235;box-shadow:none}
+.market-product-page .market-product-price{color:#ffd33f!important}
+.market-product-page .market-product-cover img{max-height:320px;object-fit:contain;background:#142038}
